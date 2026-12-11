@@ -32,7 +32,7 @@ const TODAY = new Date().toISOString().slice(0, 10);
 const PAGES = [
   {
     ref: 'index.html', route: '/', title: `${BRAND} · We help businesses grow through technology`,
-    description: 'We bring in customers with planned and consistent marketing. Then we build the software and automations that let your team serve them without the chaos.',
+    description: "We'll bring you customers with planned and consistent marketing. Then we'll build the software and automation that lets your team serve them without the chaos.",
     type: 'WebPage',
   },
   {
@@ -219,9 +219,9 @@ function buildNav(refNav, page) {
 
   // Services dropdown (desktop): the three service pages, with their taglines from the design
   const services = [
-    ['marketing', '01', 'Marketing &amp; Growth', 'Bring in more of the right customers.'],
-    ['software', '02', 'Software &amp; Automation', 'Take the busywork off your team.'],
-    ['industry', '03', 'Industry Solutions', 'Systems that understand your sector.'],
+    ['marketing', '1', 'Marketing &amp; Growth', 'Bring in more of the right customers.'],
+    ['software', '2', 'Software &amp; Automation', 'Take the busywork off your team.'],
+    ['industry', '3', 'Industry Solutions', 'Systems that understand your sector.'],
   ];
   const current = (name) => (page.ref === `${name}.html` ? ' aria-current="page"' : '');
   const servicesLink = nav.match(/<a href="services\.html"[^>]*>Services<\/a>/);
@@ -229,7 +229,8 @@ function buildNav(refNav, page) {
   nav = nav.replace(servicesLink[0], `<div class="nav-dd">
         ${servicesLink[0].replace('>Services</a>', '>Services<svg class="nav-dd-chev" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></a>')}
         <div class="nav-dd-menu"><div class="nav-dd-panel">
-${services.map(([n, num, name, line]) => `          <a href="${n}.html"${current(n)}><span class="nav-dd-n">${num}</span><span><b>${name}</b><span class="nav-dd-d">${line}</span></span></a>`).join('\n')}
+${services.map(([n, num, name, line]) => `          <a class="nav-dd-item" href="${n}.html"${current(n)}><span class="nav-dd-n" aria-hidden="true">${num}</span><span class="nav-dd-t"><b>${name}</b><span class="nav-dd-d">${line}</span></span><span class="nav-dd-go" aria-hidden="true">→</span></a>`).join('\n')}
+          <a class="nav-dd-all" href="services.html">All services<span aria-hidden="true">→</span></a>
         </div></div>
       </div>`);
 
@@ -556,7 +557,7 @@ async function main() {
 
 > ${BLURB} We help businesses grow through technology.
 
-${BRAND} (also written NeedSolutions) is a marketing, software and automation company based in ${config.city ? config.city + ', ' : ''}Nigeria. We bring in customers with planned and consistent marketing. Then we build the software and automations that let your team serve them without the chaos.
+${BRAND} (also written NeedSolutions) is a marketing, software and automation company based in ${config.city ? config.city + ', ' : ''}Nigeria. We'll bring you customers with planned and consistent marketing. Then we'll build the software and automation that lets your team serve them without the chaos.
 
 ## Services
 

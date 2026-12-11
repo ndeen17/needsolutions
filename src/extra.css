@@ -34,21 +34,28 @@ body.mm-lock{overflow:hidden}
 header.ns{overflow:visible;position:relative;z-index:20}
 .nav-dd{position:relative}
 .nav-dd>a{display:inline-flex;align-items:center;gap:6px}
-.nav-dd-chev{transition:transform .15s}
-.nav-dd-menu{position:absolute;left:50%;top:100%;padding-top:14px;transform:translate(-50%,6px);opacity:0;visibility:hidden;transition:opacity .15s,transform .15s,visibility 0s .15s;z-index:30}
-.nav-dd:hover .nav-dd-menu,.nav-dd:focus-within .nav-dd-menu{opacity:1;visibility:visible;transform:translate(-50%,0);transition:opacity .15s,transform .15s}
+.nav-dd-chev{transition:transform .2s ease}
+.nav-dd-menu{position:absolute;left:50%;top:100%;padding-top:16px;z-index:30;opacity:0;visibility:hidden;transform:translate(-50%,8px) scale(.98);transform-origin:50% 0;transition:opacity .18s ease,transform .22s cubic-bezier(.2,.8,.2,1),visibility 0s linear .22s}
+.nav-dd:hover .nav-dd-menu,.nav-dd:focus-within .nav-dd-menu{opacity:1;visibility:visible;transform:translate(-50%,0) scale(1);transition-delay:0s}
 .nav-dd:hover .nav-dd-chev,.nav-dd:focus-within .nav-dd-chev{transform:rotate(180deg)}
 .nav-dd.dd-off .nav-dd-menu{opacity:0;visibility:hidden}
 .nav-dd.dd-off .nav-dd-chev{transform:none}
-.nav-dd-panel{width:340px;background:#fff;border:1.5px solid #E6E0D7;border-radius:20px;padding:8px;box-shadow:0 24px 50px -24px rgba(15,15,16,.35);display:flex;flex-direction:column;gap:2px}
+.nav-dd-panel{width:392px;background:#FFFFFF;border:1px solid #E6E0D7;border-radius:24px;padding:10px;box-shadow:0 32px 64px -24px rgba(15,15,16,.28),0 2px 8px rgba(15,15,16,.05);display:flex;flex-direction:column;gap:2px}
 .nav-links .nav-dd-panel a{text-decoration:none !important}
-.nav-dd-panel a{display:flex;gap:14px;padding:12px 14px;border-radius:14px;text-decoration:none !important;transition:background-color .15s}
-.nav-dd-panel a:hover,.nav-dd-panel a:focus-visible,.nav-dd-panel a[aria-current=page]{background:#FFE9DD}
-.nav-dd-n{font-size:13px;font-weight:700;color:#B4470E;padding-top:2px}
-.nav-dd-panel b{display:block;font-size:15px;font-weight:800;letter-spacing:-0.2px}
-.nav-dd-d{display:block;font-size:13px;font-weight:500;color:#4D4A46;margin-top:2px;line-height:1.45}
-@media (prefers-reduced-motion:reduce){.nav-dd-menu,.nav-dd-chev{transition:none}}
+.nav-dd-item{display:grid;grid-template-columns:44px minmax(0,1fr) 16px;align-items:center;gap:14px;padding:12px;border-radius:16px;transition:background-color .15s}
+.nav-dd-n{width:44px;height:44px;border-radius:12px;background:#FFE9DD;display:flex;align-items:center;justify-content:center;font-family:'Instrument Serif',Georgia,serif;font-style:italic;font-weight:400;font-size:22px;line-height:1;color:#E8590C;transition:background-color .15s,color .15s}
+.nav-dd-t b{display:block;font-size:15px;font-weight:800;letter-spacing:-0.2px;color:#0F0F10}
+.nav-dd-d{display:block;font-size:13px;font-weight:500;line-height:1.45;color:#6B6761;margin-top:2px}
+.nav-dd-go{color:#E8590C;font-weight:700;opacity:0;transform:translateX(-6px);transition:opacity .15s,transform .2s}
+.nav-dd-item:hover,.nav-dd-item:focus-visible{background:#FAF8F5}
+.nav-dd-item:hover .nav-dd-n,.nav-dd-item:focus-visible .nav-dd-n,.nav-dd-item[aria-current=page] .nav-dd-n{background:#FF6A1A;color:#0F0F10}
+.nav-dd-item:hover .nav-dd-go,.nav-dd-item:focus-visible .nav-dd-go{opacity:1;transform:none}
+.nav-dd-all{display:flex;justify-content:space-between;align-items:center;margin-top:6px;padding:14px 12px 6px;border-top:1px solid #E3DCD2;font-size:14px;font-weight:700;color:#0F0F10;transition:color .15s}
+.nav-dd-all:hover,.nav-dd-all:focus-visible{color:#B4470E}
+.nav-dd-all span{color:#E8590C;transition:transform .2s}
+.nav-dd-all:hover span{transform:translateX(3px)}
+@media (prefers-reduced-motion:reduce){.nav-dd .nav-dd-menu,.nav-dd .nav-dd-chev,.nav-dd .nav-dd-go,.nav-dd .nav-dd-all span{transition:none !important}}
 /* Services sub-links in the mobile menu */
 .mm-links .mm-sub{display:flex;flex-direction:column;padding:0 0 12px 18px}
 .mm-links .mm-sub a{border-top:0;padding:9px 0;font-size:19px;font-weight:700;letter-spacing:-0.3px}
-.mm-links .mm-sub a span{font-size:18px}
+.mm-links .mm-sub a span{font-size:18px;color:#E8590C}
