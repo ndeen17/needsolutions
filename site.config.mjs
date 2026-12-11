@@ -10,14 +10,17 @@ export default {
   // On Vercel, the production domain is picked up automatically if left empty.
   url: process.env.SITE_URL || '',
 
-  email: '',        // replaces [YOUR EMAIL]
-  whatsapp: '',     // replaces [YOUR WHATSAPP NUMBER] and [YOUR NUMBER], e.g. "+234 800 000 0000"
-  city: '',         // replaces [CITY]
-  privacyUpdated: '', // replaces [DATE] on the privacy page, e.g. "1 January 2027"
+  email: 'team@needsolutions.com.ng', // replaces [YOUR EMAIL]
+  whatsapp: '+234 916 037 1929', // replaces [YOUR WHATSAPP NUMBER] and [YOUR NUMBER]
+  whatsappLink: 'https://wa.link/sj5rwm', // where WhatsApp links go (opens a chat with a pre-filled message)
+  city: 'Abuja',    // replaces [CITY]
+  privacyUpdated: '11 December 2026', // replaces [DATE] on the privacy page
 
-  // Contact form. Create a free form at https://formspree.io (or any service that
-  // accepts a normal form POST and returns JSON) and paste its endpoint here,
-  // e.g. "https://formspree.io/f/abcdwxyz". Enquiries are then emailed to you.
+  // Contact form: enquiries are emailed to you by Web3Forms (free, no account).
+  // Get a key at https://web3forms.com by entering the email that should receive
+  // enquiries, then paste the key they email you here.
+  formAccessKey: '994308d0-14e9-49a5-a43f-4bdbd49c4ef4',
+  // Only if you use another form service (e.g. Formspree) instead: its endpoint URL.
   formEndpoint: '',
 
   // About page

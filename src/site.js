@@ -110,7 +110,10 @@
     if (bad) { bad.focus(); return; }
 
     var data = new FormData(form);
-    if (data.get('_gotcha')) { showSuccess(); return; } // bot
+    if (data.get('_gotcha') || data.get('botcheck')) { showSuccess(); return; } // bot
+    var needs = data.getAll('need');
+    data.delete('need');
+    data.set('need', needs.length ? needs.join(', ') : 'Not given');
     var endpoint = form.getAttribute('action');
     if (!endpoint) { showError(); return; }
 

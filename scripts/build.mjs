@@ -174,7 +174,8 @@ function rewriteImages(html) {
 // ---------------------------------------------------------------- placeholders
 const digits = (s) => s.replace(/[^\d]/g, '');
 const emailHTML = () => config.email ? `<a class="ph-link" href="mailto:${esc(config.email)}">${esc(config.email)}</a>` : null;
-const waHTML = () => config.whatsapp ? `<a class="ph-link" href="https://wa.me/${digits(config.whatsapp)}">${esc(config.whatsapp)}</a>` : null;
+const waHref = () => config.whatsappLink || `https://wa.me/${digits(config.whatsapp)}`;
+const waHTML = () => config.whatsapp ? `<a class="ph-link" href="${esc(waHref())}">${esc(config.whatsapp)}</a>` : null;
 
 function fillPlaceholders(html) {
   const map = [
@@ -195,7 +196,7 @@ function fillPlaceholders(html) {
 function collectMissing(allHtml) {
   const found = new Set(allHtml.match(/\[(YOUR [A-Z ]+|CITY|DATE|NAME|CONFIRM DETAILS)[^\]]*\]/g) || []);
   for (const f of found) warnings.push(`placeholder still on the site: ${f.length > 40 ? f.slice(0, 40) + '…]' : f}`);
-  if (!config.formEndpoint) warnings.push('formEndpoint: the contact form has nowhere to send enquiries yet.');
+  if (!config.formAccessKey && !config.formEndpoint) warnings.push('formAccessKey: the contact form has nowhere to send enquiries yet (get a free key at https://web3forms.com).');
 }
 
 // ---------------------------------------------------------------- shared components
@@ -247,7 +248,13 @@ function buildFooter(refFooter) {
 
 // ---------------------------------------------------------------- page-specific wiring
 function wireContactForm(html) {
-  const action = config.formEndpoint ? ` action="${esc(config.formEndpoint)}" method="POST"` : '';
+  const endpoint = config.formEndpoint || (config.formAccessKey ? 'https://api.web3forms.com/submit' : '');
+  const action = endpoint ? ` action="${esc(endpoint)}" method="POST"` : '';
+  const subject = 'New enquiry from the Need Solutions website';
+  const hidden = config.formEndpoint
+    ? `<input type="hidden" name="_subject" value="${subject}">`
+    : `<input type="hidden" name="access_key" value="${esc(config.formAccessKey)}"><input type="hidden" name="subject" value="${subject}"><input type="hidden" name="from_name" value="Need Solutions website">`;
+  const honeypot = config.formEndpoint ? '_gotcha' : 'botcheck';
   const wa = config.whatsapp ? ` data-whatsapp="${esc(config.whatsapp)}"` : '';
   html = replaceOnce(html, '<form style="', `<form id="contact-form"${action}${wa} novalidate style="`, 'contact form');
   const fields = [
@@ -255,10 +262,9 @@ function wireContactForm(html) {
     ['<input id="f-biz" type="text"', '<input id="f-biz" name="business" type="text" autocomplete="organization"'],
     ['<input id="f-email" type="email"', '<input id="f-email" name="email" type="email" autocomplete="email" required'],
     ['<input id="f-phone" type="tel"', '<input id="f-phone" name="whatsapp" type="tel" autocomplete="tel"'],
-    ['<select id="f-budget"', '<select id="f-budget" name="budget"'],
     ['<textarea id="f-msg"', '<textarea id="f-msg" name="message"'],
-    ['<button type="button" class="btn btn-o"', '<input type="hidden" name="_subject" value="New enquiry from the Need Solutions website">' +
-      '<div style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden" aria-hidden="true"><label>Leave empty <input type="text" name="_gotcha" tabindex="-1" autocomplete="off"></label></div>' +
+    ['<button type="button" class="btn btn-o"', hidden +
+      `<div style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden" aria-hidden="true"><label>Leave empty <input type="text" name="${honeypot}" tabindex="-1" autocomplete="off"></label></div>` +
       '<p id="form-status" class="form-status" role="alert" hidden></p>\n    <button type="submit" class="btn btn-o"'],
   ];
   for (const [from, to] of fields) html = replaceOnce(html, from, to, from);
@@ -520,7 +526,7 @@ async function main() {
   const contactLines = [
     `- Book a free strategy call: ${abs('/contact')}`,
     config.email && `- Email: ${config.email}`,
-    config.whatsapp && `- WhatsApp: ${config.whatsapp}`,
+    config.whatsapp && `- WhatsApp: ${config.whatsapp} (${waHref()})`,
     ...config.sameAs.map((s) => `- ${s.includes('x.com') ? 'X / Twitter' : 'Profile'}: ${s}`),
   ].filter(Boolean);
   const llms = `# ${BRAND}
