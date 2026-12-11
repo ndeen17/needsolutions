@@ -429,6 +429,8 @@ async function main() {
   await fs.mkdir(path.join(OUT, 'assets', 'js'), { recursive: true });
   await fs.cp(path.join(ASSETS, 'fonts'), path.join(OUT, 'assets', 'fonts'), { recursive: true });
   await fs.copyFile(path.join(ROOT, 'src', 'site.js'), path.join(OUT, 'assets', 'js', 'site.js'));
+  // Files in public/ go to the site root unchanged (e.g. Google Search Console verification)
+  if (await exists(path.join(ROOT, 'public'))) await fs.cp(path.join(ROOT, 'public'), OUT, { recursive: true });
   await buildImages();
   const css = await buildCss();
 
