@@ -1,0 +1,6 @@
+node_modules/
+dist/
+
+# Original design hand-off (kept locally, not pushed). The build uses the copies in src/.
+need-solutions-site/
+/BUILD-GUIDE.md

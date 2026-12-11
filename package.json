@@ -1,0 +1,25 @@
+{
+  "name": "need-solutions-site",
+  "version": "1.0.0",
+  "description": "Need Solutions website",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "preview": "node scripts/build.mjs && node scripts/serve.mjs",
+    "serve": "node scripts/serve.mjs"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ndeen17/needsolutions.git"
+  },
+  "bugs": {
+    "url": "https://github.com/ndeen17/needsolutions/issues"
+  },
+  "homepage": "https://github.com/ndeen17/needsolutions#readme",
+  "devDependencies": {
+    "sharp": "^0.34.5"
+  },
+  "private": true,
+  "engines": {
+    "node": ">=18.17"
+  }
+}
