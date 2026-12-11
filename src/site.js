@@ -34,13 +34,24 @@
     });
   }
 
+  // ---------- Services dropdown: Esc closes it ----------
+  var dd = document.querySelector('.nav-dd');
+  if (dd) {
+    dd.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') { dd.classList.add('dd-off'); dd.querySelector('a').focus(); }
+    });
+    dd.addEventListener('mouseleave', function () { dd.classList.remove('dd-off'); });
+    dd.addEventListener('focusout', function (e) { if (!dd.contains(e.relatedTarget)) dd.classList.remove('dd-off'); });
+  }
+
   // ---------- Contact form ----------
   var form = document.getElementById('contact-form');
   if (!form) return;
   var status = document.getElementById('form-status');
   var submit = form.querySelector('button[type=submit]');
   var submitLabel = submit.textContent;
-  var whatsapp = form.getAttribute('data-whatsapp');
+  var whatsapp = form.getAttribute('data-whatsapp'); // WhatsApp chat link
+  var waLink = whatsapp ? '<a class="ph-link" href="' + whatsapp.replace(/"/g, '&quot;') + '">WhatsApp</a>' : '';
 
   var rules = [
     { id: 'f-name', test: function (v) { return v.trim().length > 0; }, msg: 'Please tell us your name.' },
@@ -88,8 +99,8 @@
 
   var showError = function () {
     status.hidden = false;
-    status.textContent = 'Something went wrong and your message wasn’t sent. Please try again' +
-      (whatsapp ? ', or message us on WhatsApp at ' + whatsapp + '.' : '.');
+    status.innerHTML = 'Something went wrong and your message wasn’t sent. Please try again' +
+      (whatsapp ? ', or message us on ' + waLink + '.' : '.');
   };
 
   var showSuccess = function () {
@@ -98,7 +109,7 @@
       '<div class="eyebrow">Message sent</div>' +
       '<h2 class="h3" tabindex="-1">Thanks, we’ve got your message.</h2>' +
       '<p class="body">We reply within one working day to book a time that suits you.</p>' +
-      (whatsapp ? '<p class="muted" style="margin:0">Prefer to chat? Message us on WhatsApp at ' + whatsapp + '.</p>' : '') +
+      (whatsapp ? '<p class="muted" style="margin:0">Prefer to chat? Message us on ' + waLink + '.</p>' : '') +
       '</div>';
     form.querySelector('h2').focus();
   };

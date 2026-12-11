@@ -175,13 +175,15 @@ function rewriteImages(html) {
 const digits = (s) => s.replace(/[^\d]/g, '');
 const emailHTML = () => config.email ? `<a class="ph-link" href="mailto:${esc(config.email)}">${esc(config.email)}</a>` : null;
 const waHref = () => config.whatsappLink || `https://wa.me/${digits(config.whatsapp)}`;
-const waHTML = () => config.whatsapp ? `<a class="ph-link" href="${esc(waHref())}">${esc(config.whatsapp)}</a>` : null;
+// WhatsApp is shown as a link, not as a bare number
+const waLink = (text) => (config.whatsapp || config.whatsappLink) ? `<a class="ph-link" href="${esc(waHref())}">${text}</a>` : null;
 
 function fillPlaceholders(html) {
   const map = [
     ['[YOUR EMAIL]', emailHTML(), 'email'],
-    ['[YOUR WHATSAPP NUMBER]', waHTML(), 'whatsapp'],
-    ['[YOUR NUMBER]', waHTML(), 'whatsapp'],
+    ['Message us on WhatsApp at [YOUR NUMBER].', waLink('WhatsApp') && `Message us on ${waLink('WhatsApp')}.`, 'whatsapp'],
+    ['<b style="font-size:16px">[YOUR NUMBER]</b>', waLink('Chat on WhatsApp') && `<b style="font-size:16px">${waLink('Chat on WhatsApp')}</b>`, 'whatsapp'],
+    ['[YOUR WHATSAPP NUMBER]', waLink('WhatsApp'), 'whatsapp'],
     ['[CITY]', config.city ? esc(config.city) : null, 'city'],
     ['[DATE]', config.privacyUpdated ? esc(config.privacyUpdated) : null, 'privacyUpdated'],
   ];
@@ -215,6 +217,22 @@ function buildNav(refNav, page) {
   if (!nav.includes('</nav>') || !nav.includes('aria-controls')) fail('Nav markup changed; update buildNav().');
   if (page.nav) nav = nav.replace(new RegExp(`(<a href="${page.nav}\\.html")`), '$1 aria-current="page"');
 
+  // Services dropdown (desktop): the three service pages, with their taglines from the design
+  const services = [
+    ['marketing', '01', 'Marketing &amp; Growth', 'Bring in more of the right customers.'],
+    ['software', '02', 'Software &amp; Automation', 'Take the busywork off your team.'],
+    ['industry', '03', 'Industry Solutions', 'Systems that understand your sector.'],
+  ];
+  const current = (name) => (page.ref === `${name}.html` ? ' aria-current="page"' : '');
+  const servicesLink = nav.match(/<a href="services\.html"[^>]*>Services<\/a>/);
+  if (!servicesLink) fail('Services link not found in nav');
+  nav = nav.replace(servicesLink[0], `<div class="nav-dd">
+        ${servicesLink[0].replace('>Services</a>', '>Services<svg class="nav-dd-chev" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></a>')}
+        <div class="nav-dd-menu"><div class="nav-dd-panel">
+${services.map(([n, num, name, line]) => `          <a href="${n}.html"${current(n)}><span class="nav-dd-n">${num}</span><span><b>${name}</b><span class="nav-dd-d">${line}</span></span></a>`).join('\n')}
+        </div></div>
+      </div>`);
+
   const logoRow = refNav.match(/<a href="index\.html"[\s\S]*?<\/a>/)[0];
   const item = (href, label) => `<a href="${href}">${label}<span aria-hidden="true">→</span></a>`;
   const menu = `
@@ -228,6 +246,11 @@ function buildNav(refNav, page) {
   <div class="wrap" style="display:flex;flex-direction:column;gap:28px;padding-bottom:32px">
     <nav class="mm-links" aria-label="Mobile">
       ${item('services.html', 'Services')}
+      <div class="mm-sub">
+        ${item('marketing.html', 'Marketing &amp; Growth')}
+        ${item('software.html', 'Software &amp; Automation')}
+        ${item('industry.html', 'Industry Solutions')}
+      </div>
       ${item('work.html', 'Work')}
       ${item('about.html', 'About')}
     </nav>
@@ -255,7 +278,7 @@ function wireContactForm(html) {
     ? `<input type="hidden" name="_subject" value="${subject}">`
     : `<input type="hidden" name="access_key" value="${esc(config.formAccessKey)}"><input type="hidden" name="subject" value="${subject}"><input type="hidden" name="from_name" value="Need Solutions website">`;
   const honeypot = config.formEndpoint ? '_gotcha' : 'botcheck';
-  const wa = config.whatsapp ? ` data-whatsapp="${esc(config.whatsapp)}"` : '';
+  const wa = (config.whatsapp || config.whatsappLink) ? ` data-whatsapp="${esc(waHref())}"` : '';
   html = replaceOnce(html, '<form style="', `<form id="contact-form"${action}${wa} novalidate style="`, 'contact form');
   const fields = [
     ['<input id="f-name" type="text"', '<input id="f-name" name="name" type="text" autocomplete="name" required'],
@@ -526,7 +549,7 @@ async function main() {
   const contactLines = [
     `- Book a free strategy call: ${abs('/contact')}`,
     config.email && `- Email: ${config.email}`,
-    config.whatsapp && `- WhatsApp: ${config.whatsapp} (${waHref()})`,
+    (config.whatsapp || config.whatsappLink) && `- WhatsApp: ${waHref()}`,
     ...config.sameAs.map((s) => `- ${s.includes('x.com') ? 'X / Twitter' : 'Profile'}: ${s}`),
   ].filter(Boolean);
   const llms = `# ${BRAND}
