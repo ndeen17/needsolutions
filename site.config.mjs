@@ -8,7 +8,7 @@ export default {
   // e.g. "https://www.example.com". Used for Google (canonical links, sitemap)
   // and for link previews on WhatsApp, X, LinkedIn and Facebook.
   // On Vercel, the production domain is picked up automatically if left empty.
-  url: process.env.SITE_URL || '',
+  url: process.env.SITE_URL || 'https://needsolutions.com.ng',
 
   email: 'team@needsolutions.com.ng', // replaces [YOUR EMAIL]
   whatsapp: '+234 916 037 1929', // replaces [YOUR WHATSAPP NUMBER] and [YOUR NUMBER]
