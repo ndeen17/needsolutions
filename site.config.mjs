@@ -34,6 +34,7 @@ export default {
   dataSafetyConfirmed: false,
 
   // Official social profiles (shown to Google as the same organisation).
-  sameAs: ['https://x.com/NSolutions01'],
+  // X is in the design's footer; any others listed here are added below it.
+  sameAs: ['https://x.com/NSolutions01', 'https://www.tiktok.com/@nsolutions04'],
   twitter: '@NSolutions01',
 };

@@ -24,6 +24,9 @@ const abs = (p) => (SITE ? SITE + p : p);
 
 const BRAND = 'Need Solutions';
 const ALT_NAMES = ['NeedSolutions', 'Need Solution', 'needsolution', 'needsolutions'];
+// Display names for social profiles
+const socialName = (url) => [['x.com', 'X / Twitter'], ['tiktok.com', 'TikTok'], ['instagram.com', 'Instagram'], ['linkedin.com', 'LinkedIn'], ['facebook.com', 'Facebook'], ['youtube.com', 'YouTube']]
+  .find(([host]) => url.includes(host))?.[1] || 'Profile';
 const BLURB = 'Marketing, software and automation for businesses that are ready to grow.';
 const TODAY = new Date().toISOString().slice(0, 10);
 
@@ -267,7 +270,10 @@ function buildFooter(refFooter) {
     .replace(/<\/div>\s*$/, '</footer>')
     .replace('13cqw', '13vw') // container units -> viewport units (container queries removed)
     .replace(/(white-space:nowrap" aria-hidden="true")>Need Solutions<\/div>/, '$1 class="wordmark" data-text="Need Solutions"></div>')
-    .replace('<a href="https://x.com/NSolutions01"', '<a href="https://x.com/NSolutions01" rel="me noopener"');
+    .replace('<a href="https://x.com/NSolutions01"', '<a href="https://x.com/NSolutions01" rel="me noopener"')
+    // other profiles from site.config.mjs go under X, in the same style
+    .replace(/(<a href="https:\/\/x\.com\/NSolutions01"[^>]*>X \/ Twitter<\/a>)/, (m) => m + config.sameAs.filter((u) => !u.includes('x.com'))
+      .map((u) => `\n        <a href="${esc(u)}" rel="me noopener" style="text-decoration:none;color:#E4DFD8">${socialName(u)}</a>`).join(''));
 }
 
 // ---------------------------------------------------------------- page-specific wiring
@@ -551,7 +557,7 @@ async function main() {
     `- Book a free strategy call: ${abs('/contact')}`,
     config.email && `- Email: ${config.email}`,
     (config.whatsapp || config.whatsappLink) && `- WhatsApp: ${waHref()}`,
-    ...config.sameAs.map((s) => `- ${s.includes('x.com') ? 'X / Twitter' : 'Profile'}: ${s}`),
+    ...config.sameAs.map((s) => `- ${socialName(s)}: ${s}`),
   ].filter(Boolean);
   const llms = `# ${BRAND}
 
