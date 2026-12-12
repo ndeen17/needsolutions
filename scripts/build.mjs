@@ -68,7 +68,7 @@ const PAGES = [
   },
   {
     ref: 'about.html', route: '/about', nav: 'about', name: 'About', title: `About · ${BRAND}`,
-    description: 'Need Solutions started because we kept meeting good businesses held back by the same things: too few customers, too much manual work, and software that didn\'t fit.',
+    description: "We're not just a vendor you hire. We work like part of your team, and we care about your results as much as you do. When you win, we win.",
     type: 'AboutPage',
   },
   {
@@ -328,7 +328,7 @@ function aboutPhotos(html) {
   const info = imageInfo[config.studioPhoto];
   if (!info) { warnings.push(`photo ${config.studioPhoto} not found in assets/images`); return html; }
   return html.replace(/<div data-picture-slot[^>]*>Team or studio photo<\/div>/, () =>
-    `<img src="/assets/images/${info.webp}" srcset="${info.srcset}" sizes="(max-width: 760px) 136vw, 1120px" alt="The ${BRAND} team working on laptops around a meeting table" width="${info.w}" height="${info.h}" decoding="async" style="display:block;object-fit:cover">`);
+    `<img src="/assets/images/${info.webp}" srcset="${info.srcset}" sizes="(max-width: 760px) 128vw, 1120px" alt="The ${BRAND} team working together at a meeting table" width="${info.w}" height="${info.h}" decoding="async" style="display:block;object-fit:cover">`);
 }
 
 // ---------------------------------------------------------------- structured data

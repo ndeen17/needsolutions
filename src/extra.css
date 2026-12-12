@@ -60,19 +60,19 @@ header.ns{overflow:visible;position:relative;z-index:20}
 .mm-links .mm-sub a{border-top:0;padding:9px 0;font-size:19px;font-weight:700;letter-spacing:-0.3px}
 .mm-links .mm-sub a span{font-size:18px;color:#E8590C}
 /* About page team photo: dark brand overlay with a name tag joined to each person.
-   Tags are placed in % of the full photo (1448x1086), so they follow the faces at any crop. */
+   Tags are placed in % of the full photo (1590x989), so they follow the faces at any crop. */
 .crew{background:#0F0F10;border-radius:28px;overflow:hidden;color:#FAF8F5}
-.crew-frame{position:relative;overflow:hidden;aspect-ratio:21/9}
-.crew-stage{position:absolute;left:0;top:0;width:100%;aspect-ratio:1448/1086;transform:translateY(-15%)}
-.crew-stage img{width:100% !important;height:100% !important;filter:grayscale(.75) contrast(1.08) brightness(.86)}
+.crew-frame{position:relative;overflow:hidden;aspect-ratio:2/1}
+.crew-stage{position:absolute;left:0;top:0;width:100%;aspect-ratio:1590/989;transform:translateY(9%)}
+.crew-stage img{width:100% !important;height:100% !important;filter:grayscale(.3) contrast(1.04) brightness(.92)}
 .crew-shade{position:absolute;inset:0;background:
-  radial-gradient(46% 34% at 52% 54%,rgba(15,15,16,0) 30%,rgba(15,15,16,.72) 100%),
-  linear-gradient(180deg,rgba(15,15,16,.82) 18%,rgba(15,15,16,.35) 40%,rgba(15,15,16,0) 52%,rgba(15,15,16,.75) 78%),
-  linear-gradient(115deg,rgba(255,106,26,.3),rgba(255,106,26,.06) 60%)}
-.crew-shade::after{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(250,248,245,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(250,248,245,.07) 1px,transparent 1px);background-size:44px 44px;-webkit-mask-image:linear-gradient(180deg,#000 30%,transparent 52%);mask-image:linear-gradient(180deg,#000 30%,transparent 52%)}
-.crew-tag{position:absolute;top:36.2%;width:9.4%;height:14.2%}
-.crew-a{left:29.2%}.crew-b{left:47.6%}.crew-c{left:65.6%}
-.crew-box{position:absolute;inset:0;--c:#FF6A1A;--l:16px;--w:2px;background:
+  linear-gradient(180deg,#0F0F10 0%,rgba(15,15,16,.62) 12%,rgba(15,15,16,.12) 34%,rgba(15,15,16,0) 46%,rgba(15,15,16,.78) 80%),
+  linear-gradient(90deg,rgba(15,15,16,.6) 0%,rgba(15,15,16,0) 20%,rgba(15,15,16,0) 82%,rgba(15,15,16,.55) 100%),
+  linear-gradient(115deg,rgba(255,106,26,.24),rgba(255,106,26,.04) 60%)}
+.crew-shade::after{content:"";position:absolute;inset:-16% 0 0;background-image:linear-gradient(rgba(250,248,245,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(250,248,245,.07) 1px,transparent 1px);background-size:44px 44px;-webkit-mask-image:linear-gradient(180deg,#000 30%,transparent 52%);mask-image:linear-gradient(180deg,#000 30%,transparent 52%)}
+.crew-tag{position:absolute;width:13.8%;height:27.6%}
+.crew-a{left:17.8%;top:16.6%}.crew-b{left:44%;top:18%}.crew-c{left:72.8%;top:13.4%}
+.crew-box{position:absolute;inset:0;--c:#FF6A1A;--l:20px;--w:2px;background:
   linear-gradient(var(--c),var(--c)) 0 0/var(--l) var(--w),linear-gradient(var(--c),var(--c)) 0 0/var(--w) var(--l),
   linear-gradient(var(--c),var(--c)) 100% 0/var(--l) var(--w),linear-gradient(var(--c),var(--c)) 100% 0/var(--w) var(--l),
   linear-gradient(var(--c),var(--c)) 0 100%/var(--l) var(--w),linear-gradient(var(--c),var(--c)) 0 100%/var(--w) var(--l),
@@ -85,7 +85,7 @@ header.ns{overflow:visible;position:relative;z-index:20}
 .crew-role{display:block;margin-top:3px;font-size:12px;font-weight:600;line-height:1.35;color:#FF8A4C}
 .crew-list{display:none}
 /* Not enough room between faces for full titles: names stay on the photo, titles go in a list under it */
-@media (max-width:1180px){
+@media (max-width:880px){
   .crew-role{display:none}
   .crew-list{display:block;padding:6px 22px 14px}
   .crew-list div{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:12px 0;font-size:15px}
@@ -93,8 +93,8 @@ header.ns{overflow:visible;position:relative;z-index:20}
   .crew-list span{font-size:13px;font-weight:600;color:#FF8A4C;text-align:right}
 }
 @media (max-width:760px){
-  .crew-frame{aspect-ratio:1/1}
-  .crew-stage{width:136%;left:-20%;transform:none}
+  .crew-frame{aspect-ratio:10/9}
+  .crew-stage{width:128%;left:-16.5%;transform:translateY(15%)}
   .crew-card{bottom:calc(100% + 16px);padding:6px 9px;border-radius:9px}
   .crew-card b{font-size:13px}
   .crew-line{height:16px}
