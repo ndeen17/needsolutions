@@ -14,7 +14,7 @@ export default {
   whatsapp: '+234 916 037 1929', // replaces [YOUR WHATSAPP NUMBER] and [YOUR NUMBER]
   whatsappLink: 'https://wa.link/sj5rwm', // where WhatsApp links go (opens a chat with a pre-filled message)
   city: 'Abuja',    // replaces [CITY]
-  privacyUpdated: '11 December 2026', // replaces [DATE] on the privacy page
+  privacyUpdated: '12 December 2026', // replaces [DATE] on the privacy page
 
   // Contact form: enquiries are emailed to you by Web3Forms (free, no account).
   // Get a key at https://web3forms.com by entering the email that should receive
@@ -24,10 +24,7 @@ export default {
   formEndpoint: '',
 
   // About page
-  story: '',                 // replaces [YOUR STORY: ...]
-  team: ['', '', ''],        // names that replace the three [NAME] placeholders, in order
-  studioPhoto: '',           // optional: an image in assets/images/, e.g. "team.jpg"
-  portraits: ['', '', ''],   // optional: one image per team member, in the same order
+  studioPhoto: 'team.jpg',           // optional: an image in assets/images/, e.g. "team.jpg"
 
   // Industry page FAQ ends with "[CONFIRM DETAILS]". Set to true once the
   // data-safety answer has been checked, and the note is removed.

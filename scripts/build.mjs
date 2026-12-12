@@ -204,9 +204,6 @@ function fillPlaceholders(html) {
     ['[DATE]', config.privacyUpdated ? esc(config.privacyUpdated) : null, 'privacyUpdated'],
   ];
   for (const [token, value] of map) if (value) html = html.split(token).join(value);
-  html = html.replace(/\[YOUR STORY:[^\]]*\]/, (m) => (config.story ? esc(config.story) : m));
-  let n = 0;
-  html = html.replace(/\[NAME\]/g, (m) => { const v = config.team?.[n++]; return v ? esc(v) : m; });
   if (config.dataSafetyConfirmed) html = html.replace(' [CONFIRM DETAILS]', '');
   return html;
 }
@@ -327,17 +324,11 @@ function fixHeadingOrder(html, page) {
 }
 
 function aboutPhotos(html) {
-  const slot = (alt, file, ratio, radius) => {
-    const info = imageInfo[file];
-    if (!info) { warnings.push(`photo ${file} not found in assets/images`); return null; }
-    return `<img src="/assets/images/${info.webp}" alt="${esc(alt)}" width="${info.w}" height="${info.h}" loading="lazy" decoding="async" style="display:block;width:100%;height:auto;aspect-ratio:${ratio};object-fit:cover;border-radius:${radius}">`;
-  };
-  let i = 0;
-  return html.replace(/<div data-picture-slot style="width:100%;aspect-ratio:([^;]+);[^"]*border-radius:(\d+px)[^"]*">([^<]+)<\/div>/g, (m, ratio, radius, label) => {
-    if (label === 'Team or studio photo') return config.studioPhoto ? slot(`The ${BRAND} team`, config.studioPhoto, ratio, radius) ?? m : m;
-    const file = config.portraits?.[i]; const name = config.team?.[i] || ''; i++;
-    return file ? slot(name || `${BRAND} team member`, file, ratio, radius) ?? m : m;
-  });
+  if (!config.studioPhoto) return html;
+  const info = imageInfo[config.studioPhoto];
+  if (!info) { warnings.push(`photo ${config.studioPhoto} not found in assets/images`); return html; }
+  return html.replace(/<div data-picture-slot[^>]*>Team or studio photo<\/div>/, () =>
+    `<img src="/assets/images/${info.webp}" srcset="${info.srcset}" sizes="(max-width: 760px) 136vw, 1120px" alt="The ${BRAND} team working on laptops around a meeting table" width="${info.w}" height="${info.h}" decoding="async" style="display:block;object-fit:cover">`);
 }
 
 // ---------------------------------------------------------------- structured data
@@ -462,6 +453,8 @@ function pageText(html) {
   main = main
     .replace(/<header[\s\S]*?<\/header>/g, '')
     .replace(/<form[\s\S]*?<\/form>/g, '')
+    .replace(/<div class="crew-list">[\s\S]*?(?=<div class="wrap sec)/, '') // same names as the tags on the photo
+    .replace(/<\/b><span class="crew-role">/g, ': ')
     .replace(/<div class="marquee-group" aria-hidden="true">[\s\S]*?<\/div>/g, '')
     .replace(/<span aria-hidden="true"[^>]*><\/span>/g, ' · ')
     .replace(/<\/span>\s*<span/g, '</span>\n<span')

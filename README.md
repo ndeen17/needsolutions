@@ -16,7 +16,7 @@ The production website for Need Solutions, built from the approved design.
 
 ## Before launch
 
-Fill in `site.config.mjs`: domain, email, WhatsApp number, city, privacy date, contact-form endpoint, the About page story and names, and photos if you have them. `npm run build` lists anything still missing.
+Fill in `site.config.mjs`: domain, email, WhatsApp number, city, privacy date, contact-form endpoint, and the About page team photo. `npm run build` lists anything still missing.
 
 ## Commands
 
