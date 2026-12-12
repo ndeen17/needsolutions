@@ -65,8 +65,8 @@ header.ns{overflow:visible;position:relative;z-index:20}
 .crew-frame{position:relative;overflow:hidden;aspect-ratio:2/1}
 .crew-stage{position:absolute;left:0;top:0;width:100%;aspect-ratio:1590/989;transform:translateY(9%)}
 .crew-stage img{width:100% !important;height:100% !important;filter:grayscale(.3) contrast(1.04) brightness(.92)}
-.crew-shade{position:absolute;inset:0;background:
-  linear-gradient(180deg,#0F0F10 0%,rgba(15,15,16,.62) 12%,rgba(15,15,16,.12) 34%,rgba(15,15,16,0) 46%,rgba(15,15,16,.78) 80%),
+.crew-shade{position:absolute;inset:-3px 0;background:
+  linear-gradient(180deg,#0F0F10 1.2%,rgba(15,15,16,.62) 13%,rgba(15,15,16,.12) 34%,rgba(15,15,16,0) 46%,rgba(15,15,16,.78) 80%),
   linear-gradient(90deg,rgba(15,15,16,.6) 0%,rgba(15,15,16,0) 20%,rgba(15,15,16,0) 82%,rgba(15,15,16,.55) 100%),
   linear-gradient(115deg,rgba(255,106,26,.24),rgba(255,106,26,.04) 60%)}
 .crew-shade::after{content:"";position:absolute;inset:-16% 0 0;background-image:linear-gradient(rgba(250,248,245,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(250,248,245,.07) 1px,transparent 1px);background-size:44px 44px;-webkit-mask-image:linear-gradient(180deg,#000 30%,transparent 52%);mask-image:linear-gradient(180deg,#000 30%,transparent 52%)}
