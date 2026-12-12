@@ -2,6 +2,7 @@
 // The design-reference HTML is the source of truth: copy, layout and styles are taken
 // from it unchanged; this script only swaps in shared components, wires up behaviour,
 // optimises assets and adds SEO / AI-discovery files.
+import { createHash } from 'node:crypto';
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -68,7 +69,7 @@ const PAGES = [
   },
   {
     ref: 'about.html', route: '/about', nav: 'about', name: 'About', title: `About · ${BRAND}`,
-    description: "We're not just a vendor you hire. We work like part of your team, and we care about your results as much as you do. When you win, we win.",
+    description: "Need Solutions helps businesses grow through technology. We're your business partners: we find what's holding you back and fix it, so you spend less time stuck and more time growing.",
     type: 'AboutPage',
   },
   {
@@ -108,7 +109,10 @@ async function buildImages() {
   await fs.mkdir(outDir, { recursive: true });
   for (const file of await fs.readdir(srcDir)) {
     const src = path.join(srcDir, file);
-    const base = file.replace(/\.(jpe?g|png)$/i, '');
+    // The name includes a short hash of the photo, so replacing a photo gives it a new URL
+    // and browsers never show a saved copy of the old one.
+    const hash = createHash('sha256').update(await fs.readFile(src)).digest('hex').slice(0, 8);
+    const base = `${file.replace(/\.(jpe?g|png)$/i, '')}-${hash}`;
     const meta = await sharp(src).metadata();
     const info = { w: meta.width, h: meta.height, webp: `${base}.webp` };
     await sharp(src).webp({ quality: 80 }).toFile(path.join(outDir, info.webp));
