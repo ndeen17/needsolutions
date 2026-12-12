@@ -135,11 +135,24 @@ async function buildImages() {
 
   // Favicons from logo.png
   const logo = path.join(srcDir, 'logo.png');
-  const png = (size) => sharp(logo).resize(size, size).png().toBuffer();
-  await fs.writeFile(path.join(OUT, 'favicon-32.png'), await png(32));
-  await fs.writeFile(path.join(OUT, 'icon-192.png'), await png(192));
-  await sharp(logo).resize(140, 140).extend({ top: 20, bottom: 20, left: 20, right: 20, background: '#FAF8F5' })
-    .flatten({ background: '#FAF8F5' }).png().toFile(path.join(OUT, 'apple-touch-icon.png'));
+  // The logo sits on a cream tile (like the footer logo) so its black pieces stay visible on dark tabs.
+  // Small sizes use a bigger logo and smaller margin so the puzzle pieces stay readable.
+  const icon = async (size, { rounded = true } = {}) => {
+    const scale = size <= 32 ? 0.9 : size <= 64 ? 0.84 : 0.78;
+    const inner = Math.round(size * scale);
+    const r = rounded ? Math.round(size * 0.22) : 0;
+    const tile = Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}"><rect width="${size}" height="${size}" rx="${r}" ry="${r}" fill="#FAF8F5"/></svg>`);
+    let mark = sharp(logo).resize(inner, inner, { kernel: 'lanczos3' });
+    if (size <= 48) mark = mark.sharpen({ sigma: 0.6 });
+    const left = Math.round((size - inner) / 2);
+    return sharp(tile).composite([{ input: await mark.png().toBuffer(), left, top: left }]).png().toBuffer();
+  };
+  const png = (size) => icon(size);
+  await fs.writeFile(path.join(OUT, 'favicon-32.png'), await icon(32));
+  await fs.writeFile(path.join(OUT, 'favicon-96.png'), await icon(96)); // Google search results use 48px multiples
+  await fs.writeFile(path.join(OUT, 'icon-192.png'), await icon(192));
+  await fs.writeFile(path.join(OUT, 'icon-512.png'), await icon(512));
+  await fs.writeFile(path.join(OUT, 'apple-touch-icon.png'), await icon(180, { rounded: false })); // iOS rounds it itself
   const icoSizes = [16, 32, 48];
   const icoPngs = await Promise.all(icoSizes.map(png));
   const header = Buffer.alloc(6 + 16 * icoSizes.length);
@@ -415,6 +428,7 @@ ${SITE ? `<meta property="og:url" content="${abs(page.route)}">\n` : ''}<meta pr
 <meta name="twitter:image" content="${og}">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="icon" href="/favicon-96.png" type="image/png" sizes="96x96">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
 <link rel="alternate" type="text/plain" href="/llms.txt" title="${BRAND} summary for AI assistants">
@@ -587,7 +601,7 @@ ${contactLines.join('\n')}
   await fs.writeFile(path.join(OUT, 'site.webmanifest'), JSON.stringify({
     name: BRAND, short_name: BRAND, description: BLURB, start_url: '/', display: 'browser',
     background_color: '#FAF8F5', theme_color: '#FAF8F5',
-    icons: [{ src: '/icon-192.png', sizes: '192x192', type: 'image/png' }, { src: '/apple-touch-icon.png', sizes: '180x180', type: 'image/png' }],
+    icons: [{ src: '/icon-192.png', sizes: '192x192', type: 'image/png' }, { src: '/icon-512.png', sizes: '512x512', type: 'image/png' }],
   }, null, 2));
 
   await verify(built);
