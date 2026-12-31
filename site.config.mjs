@@ -28,7 +28,7 @@ export default {
 
   // Industry page FAQ ends with "[CONFIRM DETAILS]". Set to true once the
   // data-safety answer has been checked, and the note is removed.
-  dataSafetyConfirmed: false,
+  dataSafetyConfirmed: true,
 
   // Official social profiles (shown to Google as the same organisation).
   // X is in the design's footer; any others listed here are added below it.
